@@ -1,65 +1,60 @@
-import Image from "next/image";
-
 export default function Home() {
+
+  const products = [
+    { name: "Leather Bag", price: 1200, image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3" },
+    { name: "Hand Bag", price: 999, image: "https://images.unsplash.com/photo-1593032465175-481ac7f401a0" },
+    { name: "Office Bag", price: 1499, image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa" },
+    { name: "Backpack", price: 799, image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519" },
+    { name: "Stylish Bag", price: 1299, image: "https://images.unsplash.com/photo-1622560480654-d96214fdc887" },
+    { name: "Travel Bag", price: 1899, image: "https://images.unsplash.com/photo-1591348278863-a8fb3887e2aa" }
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      {/* HEADER */}
+      <header className="header">
+        <div className="nav">
+          <div className="logo">LOGO</div>
+
+          <div className="menu">
+            <span>SHOP</span>
+            <span>SKILLS</span>
+            <span>STORIES</span>
+            <span>ABOUT</span>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </header>
+
+      {/* HERO */}
+      <section className="hero">
+        <h1>DISCOVER OUR PRODUCTS</h1>
+        <p>Explore our latest collection</p>
+      </section>
+
+      {/* MAIN */}
+      <div className="main">
+
+        {/* SIDEBAR */}
+        <aside className="sidebar">
+          <h3>Filters</h3>
+          <div className="filter-item">Category</div>
+          <div className="filter-item">Price</div>
+          <div className="filter-item">Brand</div>
+          <div className="filter-item">Size</div>
+        </aside>
+
+        {/* PRODUCTS */}
+        <section className="products">
+          {products.map((item) => (
+            <div className="card" key={item.name}>
+              <img src={item.image} alt={`${item.name} product image`} />
+              <h4>{item.name}</h4>
+              <p>₹{item.price}</p>
+            </div>
+          ))}
+        </section>
+
+      </div>
+    </>
   );
 }
